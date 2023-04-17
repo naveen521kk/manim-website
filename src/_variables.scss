@@ -1,5 +1,9 @@
+@use "sass:color";
+
+$prefix: "mn-"; // prefix for css variables
+
 $body-bg-light: #ffffff;
-$primary-color: #007bff;
+$primary-color: #525893;
 $secondary-color-light: #70615b;
 $text-muted-color: #6c757d;
 $navbar-background-light: #525893;
@@ -36,3 +40,26 @@ $mobile-screens: 576px;
 $tab-screens: 768px;
 $large-screens: 992px;
 $very-large-screens: 1500px;
+
+// plugins welcome title background image, dark mode one
+$plugins-welcome-title-color1: #e50be5;
+$plugins-welcome-title-color2: #ebcb19;
+$plugins-welcome-title-color3: #dd1212;
+
+$light-theme-colors: (
+    "body-color": $text-color,
+    "text-muted-color": $text-muted-color,
+    "plugin-welcome-title": rgb(39, 33, 33),
+    "plugin-welcome-title-color": $primary-color,
+    "plugin-welcome-text-color": $welcome-text-light,
+    "plugin-div-box-shadow": 0 0 0 0.2rem $primary-color
+);
+
+$dark-theme-colors: (
+    "body-color": $text-color-dark,
+    "text-muted-color": $text-muted-color-dark,
+    "plugin-welcome-title": $welcome-title-dark,
+    "plugin-welcome-title-color": $primary-color-dark,
+    "plugin-welcome-text-color": $welcome-text-dark,
+    "plugin-div-box-shadow": 0 0 0 0.2rem $primary-color-dark
+);

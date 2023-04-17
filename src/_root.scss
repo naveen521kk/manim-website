@@ -1,0 +1,21 @@
+// This file should contains all the css variables for colors used across the website
+// For now only contains things from plugin page
+
+@import "variables";
+:root {
+    --#{$prefix}font-sans-serif: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans",
+        sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+    @each $comp, $value in $light-theme-colors {
+        --#{$prefix}#{$comp}: #{$value};
+    }
+    
+}
+
+.dark {
+    @each $comp, $value in $dark-theme-colors {
+        --#{$prefix}#{$comp}: #{$value};
+    }
+}
