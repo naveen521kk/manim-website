@@ -18,9 +18,14 @@
     .navDiv {
         position: sticky;
         display: block;
-        width: 100%;
-        height: 100vh;
 
+        max-height: 100vh;
+        overflow-y: auto;
+        flex-shrink: 0;
+        z-index: 1;
+        top: calc(var(--nav-height) + 10px);
+
+        width: 100%;
         @media screen and (min-width: $tab-screens) {
             width: 21rem;
         }
@@ -29,15 +34,18 @@
             width: 24rem;
         }
 
-        overflow-y: auto;
-        flex-shrink: 0;
-
         .ul-list {
             display: grid;
             gap: 1rem;
             margin: 0;
             padding: 1.5rem;
             list-style: none;
+        }
+
+        .searchRoot {
+            display: flex;
+            height: 100%;
+            flex-direction: column;
         }
     }
 }
@@ -63,13 +71,16 @@
 
     .welcome-title {
         color: var(--#{$prefix}plugin-welcome-title);
-        font-weight: 800;
-        font-size: 3.5rem;
-        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
-            "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
-            "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-            "Segoe UI Symbol", "Noto Color Emoji";
-        text-align: center;
+        font-weight: 700;
+        font-size: 1.75rem;
+        font-family: var(--#{$prefix}font-title);
+        @media (min-width: 550px) {
+            font-size: 2.25rem;
+        }
+        @media (min-width: 1000px) {
+            font-size: 2.625rem;
+        }
+
         span {
             display: block;
             padding-bottom: 0.2rem;
@@ -80,10 +91,9 @@
     }
     .welcome-text-div {
         margin-bottom: 1rem;
-        text-align: center;
         .welcome-text {
             color: var(--#{$prefix}plugin-welcome-text-color);
-            font-size: 1.7rem;
+            font-size: 1.25rem;
             line-height: 1.5;
             margin: 0;
         }

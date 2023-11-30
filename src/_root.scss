@@ -3,15 +3,18 @@
 
 @import "variables";
 :root {
-    --#{$prefix}font-sans-serif: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans",
-        sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
-        "Noto Color Emoji";
+    --#{$prefix}font-sans-serif: "IBM Plex Sans", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+        "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --#{$prefix}font-title: "Plus Jakarta Sans", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+        "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
     @each $comp, $value in $light-theme-colors {
         --#{$prefix}#{$comp}: #{$value};
     }
-    
 }
 
 .dark {

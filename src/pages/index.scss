@@ -1,9 +1,6 @@
 @import "../variables";
 .tippy-text {
-    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans",
-        sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
-        "Noto Color Emoji";
+    font-family: var(--#{$prefix}font-sans-serif);
 }
 .index-main-div {
     display: flex;
@@ -18,10 +15,7 @@
     flex-direction: column;
     font-size: 1.25rem;
     text-align: center;
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
-        "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
-        "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-        "Segoe UI Symbol", "Noto Color Emoji";
+    font-family: var(--#{$prefix}font-title);
     h2 {
         font-family: "Righteous", -apple-system, BlinkMacSystemFont, "Segoe UI",
             Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans",
