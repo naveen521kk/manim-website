@@ -3,6 +3,7 @@ import {graphql} from "gatsby";
 import PluginDiv from "../components/plugin_div.js";
 import NavBar from "../components/navbar.js";
 import {Footer} from "../components/footer.js";
+import SearchPlugins from "../components/SearchPlugins.js";
 
 import * as styles from "./plugins.module.scss";
 
@@ -31,7 +32,7 @@ export const query = graphql`
 
 const IndexPage = props => {
     const {pageContent} = props.pageContext;
-    const {data} = props
+    const {data} = props;
 
     return (
         <div>
@@ -44,11 +45,43 @@ const IndexPage = props => {
             <div className={styles.emptyDivSpace} aria-hidden={true} />
             <div className={styles.flexLayoutMain}>
                 <nav className={styles.navDiv} aria-label="Plugin Navigation">
-                    <ul className={styles.ulList}>
-                        {data.allContentJson.nodes.map((element, key) => (
-                            <PluginDiv element={element} key={key} />
-                        ))}
-                    </ul>
+                    <div className={styles.searchRoot}>
+                        <SearchPlugins />
+                        <ul className={styles.ulList}>
+                            {pageContent ? (
+                                <>
+                                    <PluginDiv element={pageContent} />
+                                    {data.allContentJson.nodes.map(
+                                        (element, key) => {
+                                            if (
+                                                pageContent.info.name ===
+                                                element.info.name
+                                            ) {
+                                                return null;
+                                            }
+                                            return (
+                                                <PluginDiv
+                                                    element={element}
+                                                    key={key}
+                                                />
+                                            );
+                                        }
+                                    )}
+                                </>
+                            ) : (
+                                <>
+                                    {data.allContentJson.nodes.map(
+                                        (element, key) => (
+                                            <PluginDiv
+                                                element={element}
+                                                key={key}
+                                            />
+                                        )
+                                    )}
+                                </>
+                            )}
+                        </ul>
+                    </div>
                 </nav>
                 <main className={styles.mainDiv}>
                     {pageContent ? (
