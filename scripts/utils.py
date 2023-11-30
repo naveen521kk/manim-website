@@ -124,9 +124,7 @@ def write_plugins_to_json(manim_plugins: list):
         file = Path(CONTENT_FOLDER, f"{manim_plugin}.json")
         if file.exists():
             continue
-        plugin_content_req = requests.get(
-            f"https://pypi.org/pypi/{manim_plugin}/json"
-        )
+        plugin_content_req = requests.get(f"https://pypi.org/pypi/{manim_plugin}/json")
         if plugin_content_req.status_code != 200:
             continue
         plugin_content = plugin_content_req.json()
@@ -223,3 +221,12 @@ def guarantee_one_visible(example_dict):
         example_dict[0]["visible"] = True
 
     return example_dict
+
+
+def build_lunr_search_index():
+    # run node scripts/build-search-index.js
+    subprocess.run(
+        ["node", Path(__file__).parent / "build-search-index.js"],
+        cwd=Path(__file__).parent,
+        check=True,
+    )

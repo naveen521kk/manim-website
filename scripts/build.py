@@ -9,6 +9,7 @@ from utils import (
     write_example_json,
     guarantee_existence_of_folders,
     guarantee_one_visible,
+    build_lunr_search_index,
 )
 
 manim = shutil.which("manim")
@@ -29,6 +30,7 @@ examples = guarantee_one_visible(examples)
 if __name__ == "__main__":
     guarantee_existence_of_folders()
     write_plugins_to_json(manim_plugins=MANIM_PLUGINS)
+    build_lunr_search_index()
     write_governance_file()
     write_example_json(examples=examples)
 
