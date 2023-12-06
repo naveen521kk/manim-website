@@ -33,6 +33,7 @@
         "babel-plugin-prismjs": "^2.1.0",
         "babel-preset-gatsby": "^2.0.0",
         "bootstrap": "^5",
+        "classnames": "^2.3.2",
         "core-js": "^3.0.0",
         "eslint": "^7.32.0",
         "fuse.js": "^7.0.0",
