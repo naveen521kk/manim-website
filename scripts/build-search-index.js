@@ -14,16 +14,14 @@ files.forEach(file => {
     try {
         const f = fs.readFileSync(path.join(CONTENT_DIR, file));
         const json = JSON.parse(f);
-        documents.push(
-            {
-                name: json.info.name,
-                license: json.info.license,
-                summary: json.info.summary,
-                keywords: json.info.keywords,
-                classifiers: json.info.classifiers,
-                author: json.info.author,
-            }
-        );
+        documents.push({
+            name: json.info.name,
+            license: json.info.license,
+            summary: json.info.summary,
+            keywords: json.info.keywords,
+            classifiers: json.info.classifiers,
+            author: json.info.author
+        });
     } catch (e) {
         console.log(`Error reading file ${file}`);
     }
@@ -41,12 +39,13 @@ const options = [
 const index = Fuse.createIndex(options, documents);
 
 const INDEX_FILE = path.join(__dirname, "..", "public", "search-index.json");
-fs.writeFileSync(INDEX_FILE, JSON.stringify(
-    {
+fs.writeFileSync(
+    INDEX_FILE,
+    JSON.stringify({
         index: index.toJSON(),
         documents: documents,
         options: {
             keys: options
         }
-    }
-));
+    })
+);
