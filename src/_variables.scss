@@ -18,11 +18,10 @@ $border-color-light: #171c28;
 
 $body-bg-dark: #171c28;
 $navbar-background-dark: #0c101b;
-$primary-color-dark: #0bdcef;
+$primary-color-dark: #C0996D;
 $text-muted-color-dark: #c8c8c8;
 $text-color-dark: #ffffff;
 $welcome-title-dark: rgb(245, 239, 239);
-$welcome-text-dark: rgb(221, 195, 195);
 $footer-bg-dark: #0c101b;
 $button-background-dark: #0c101b;
 $secondary-color-dark: #66a8bd;
@@ -52,14 +51,18 @@ $light-theme-colors: (
     "plugin-welcome-title": rgb(39, 33, 33),
     "plugin-welcome-title-color": $primary-color,
     "plugin-welcome-text-color": $welcome-text-light,
-    "plugin-div-box-shadow": 0 0 0 0.2rem $primary-color
+    "plugin-div-box-shadow": "rgba(46, 41, 51, 0.08) 0px 4px 16px, rgba(71, 63, 79, 0.16) 0px 8px 24px",
+    "selected-plugin-color": $primary-color,
+    "search-box-border": $border-color-light,
 );
 
 $dark-theme-colors: (
     "body-color": $text-color-dark,
     "text-muted-color": $text-muted-color-dark,
-    "plugin-welcome-title": $welcome-title-dark,
+    "plugin-welcome-title": $text-color-dark,
     "plugin-welcome-title-color": $primary-color-dark,
-    "plugin-welcome-text-color": $welcome-text-dark,
-    "plugin-div-box-shadow": 0 0 0 0.2rem $primary-color-dark
+    "plugin-welcome-text-color": $text-muted-color-dark,
+    "plugin-div-box-shadow": "0 25px 50px -12px rgb(255 255 255 / 0.25)",
+    "selected-plugin-color": $primary-color-dark,
+    "search-box-border": $border-color-dark,
 );

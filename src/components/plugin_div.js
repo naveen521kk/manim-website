@@ -4,20 +4,25 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faPython} from "@fortawesome/free-brands-svg-icons";
 import {faHome} from "@fortawesome/free-solid-svg-icons";
 import {Link} from "gatsby";
+import cn from "classnames";
 
-export default function PluginDiv({element}) {
-    let date1 = element.urls[0].upload_time_iso_8601;
+export default function PluginDiv({element, name, summary, current, location}) {
+    // let date1 = element.urls[0].upload_time_iso_8601;
     return (
         <li className={styles.liList}>
-            <Link to={`/plugins/${element.info.name}`}>
-                <div className={styles.pluginInfoDiv}>
+            <Link to={`/plugins/${name}${location.search}`} aria-current={current}>
+                <div className={cn(
+                    styles.pluginInfoDiv,
+                    {[styles.currentPlugin]: current}
+                )}>
                     <div className={styles.pluginTitleDiv}>
                         <h4 className={styles.pluginTitle}>
-                            {element.info.name}
+                            {name}
                         </h4>
+                        {/* show python versions maybe? */}
                     </div>
                     <p className={styles.pluginDescription}>
-                        {element.info.summary || "No description provided."}
+                        {summary || "No description provided."}
                     </p>
                 </div>
             </Link>
