@@ -1,0 +1,76 @@
+---
+import {ModeToggle} from "../components/react/mode-toggle";
+
+import {Image} from "astro:assets";
+import Logo from "@/assets/logo.svg";
+import LogoDark from "@/assets/logo-dark.svg";
+---
+
+<header class="overflow-x-clip sticky top-0 z-50 shadow-md">
+  <div class="flex items-center w-full flex-col mx-auto min-h-17.5 py-1.5 px-4">
+    <div class="flex items-center w-full h-17.5">
+      <div>
+        <a class="bg-transparent p-2" href="/" aria-label="Go to Homepage">
+          <Image
+            src={LogoDark}
+            width="60"
+            height="60"
+            alt="Manim Community Logo"
+            class="block dark:hidden"
+          />
+          <Image
+            src={Logo}
+            width="60"
+            height="60"
+            alt="Manim Community Logo"
+            class="hidden dark:block"
+          />
+        </a>
+      </div>
+      <div class="pr-2">
+        <nav class="block">
+          <ul role="menubar" class="flex m-0 p-0">
+            <li role="none" class="font-medium text-lg">
+              <a
+                href="https://docs.manim.community/"
+                class="inline-block p-2.5"
+              >
+                Docs
+              </a>
+            </li>
+            <li role="none" class="font-medium text-lg">
+              <a
+                href="https://github.com/ManimCommunity/manim"
+                class="inline-block p-2.5"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </li>
+            <li role="none" class="font-medium text-lg">
+              <a
+                href="https://try.manim.community"
+                class="inline-block p-2.5"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Try Manim Online
+              </a>
+            </li>
+            <li role="none" class="font-medium text-lg">
+              <a href="/awesome" class="inline-block p-2.5">Made with Manim</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <ModeToggle client:load />
+      <!-- TODO: Add mobile menu support -->
+      <!-- <button class="menu-btn">
+        <div class="line-top"></div>
+        <div class="line-mid"></div>
+        <div class="line-btm"></div></button
+      > -->
+    </div>
+  </div>
+</header>
